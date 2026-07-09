@@ -1,15 +1,19 @@
 import TodoItems from "./TodoItems";
 
-function TodoList ({todos}) {
+function TodoList ({todos, setTodos}) {
     return (
         <div>
             {
-                todos.map((todos) => (
+                todos.map((todo) => {
+                    return(
                     <TodoItems 
-                    key ={todos.id}
+                    key ={todo.id}
+                    todo={todo}
                     todos={todos}
+                    setTodos={setTodos}
                     />
-                ))
+                    )
+})
             }
         </div>
 

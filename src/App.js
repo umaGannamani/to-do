@@ -1,8 +1,10 @@
 import Header from "./components/Header";
 import TodoList from "./components/TodoList";
+import AddTodo from './components/AddTodo';
+import {useState} from "react";
 
 function App() {
-  const todos =[
+  const [todos, setTodos] = useState([
     {
       id:1,
       title: "Learn React",
@@ -23,14 +25,19 @@ function App() {
       title: "Learn HTMl",
       completed: true
     }
-  ];
+  ]);
   return (
     <div>
       <Header 
       title="To-Do List"
       />
+      <AddTodo 
+      todos={todos}
+      setTodos={setTodos}
+      />
       <TodoList 
       todos ={todos}
+      setTodos={setTodos}
       />
     </div>
   )
