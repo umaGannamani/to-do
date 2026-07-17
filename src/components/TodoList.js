@@ -1,6 +1,6 @@
 import TodoItems from "./TodoItems";
 
-function TodoList ({todos}) {
+function TodoList ({todos, setTodos}) {
     return (
         <div>
             {
@@ -9,6 +9,8 @@ function TodoList ({todos}) {
                     <TodoItems 
                     key ={todo.id}
                     todo={todo}
+                    todos={todos}
+                    setTodos={setTodos}
                     />
                     )
 })

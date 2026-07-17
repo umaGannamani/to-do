@@ -2,40 +2,32 @@ import {useState, useEffect} from "react";
 import Navbar from "../components/Navbar";
 import Header from "../components/Header";
 import TodoList from "../components/TodoList";
-import {fetchTodos} from "../services/todoService";
+import AddTodo from "../components/AddTodo";
+import {getTodos, saveTodos} from "../services/localStorageService";
 
 function TodoPage() {
      const [todos, setTodos] = useState([]);
-     const [loading, setLoading] = useState(true);
-     const [error, setError] = useState("");
-     useEffect(() => {
-      loadTodos();
+
+     useEffect (() => {
+      const storedTodos = getTodos();
+      setTodos(storedTodos);
      }, []);
-     const loadTodos = async () => {
-      try {
-        setLoading(true);
-        const data = await fetchTodos();
-        setTodos(data);
-      }
-      catch (error) {
-        setError(error.message);
-      }
-      finally {
-        setLoading(false);
-      }
-     }
-     if (loading) {
-      return <h2>Loading Todos ...</h2>
-     }
-     if (error) {
-      return <h2>Error: {error}</h2>
-     }
+
+     useEffect(() => {
+      saveTodos(todos);
+     }, [todos]);
+
     return (
         <div>
             <Navbar />
             <Header title ="TO-Do List" />
+            <AddTodo 
+            todos={todos}
+            setTodos={setTodos} 
+            />
             <TodoList 
                 todos={todos}
+                setTodos={setTodos}
             />
         </div>
     )
