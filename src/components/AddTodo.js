@@ -5,7 +5,7 @@ function AddTodo({todos, setTodos}) {
         if (input ==="") return;
         const newTodo= {
             id:Date.now(),
-            title: input,
+            todo: input,
             completed: false
         };
         setTodos([...todos, newTodo]);

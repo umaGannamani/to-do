@@ -3,6 +3,7 @@ import {useState} from "react";
 function TodoItems ({todo, todos, setTodos}) {
     const [editing, setEditing] = useState(false);
     const [text, setText] = useState(todo.todo);
+
     const deleteTodo = () => {
         const updatedTodos = todos.filter(item => item.id !== todo.id);
         setTodos(updatedTodos);
@@ -15,8 +16,8 @@ function TodoItems ({todo, todos, setTodos}) {
             } : item );
             setTodos(updatedTodos);
     };
-
-    const updateTodo = () => {
+    const saveTodo = () =>{
+        if (text.trim() === "") return;
         const updatedTodos = todos.map((item) => 
         item.id === todo.id ? {
             ...item,
@@ -36,13 +37,20 @@ function TodoItems ({todo, todos, setTodos}) {
             ) : (
                 <h1>{todo.todo}</h1>
             )}
+            <p>
+                status: {
+                    todo.completed ? <span>completed</span>
+                    :
+                    <span>Pending</span>
+                }
+            </p>
 
             <button onClick={toggleTodo}>
                 {todo.completed ? "undo" : "complete"}
             </button>
 
             {editing ? (
-                <button onClick={updateTodo}>save</button>
+                <button onClick={saveTodo}>save</button>
             ) : (
                 <button onClick={() => setEditing(true)}>Edit</button>
             )}
@@ -52,4 +60,5 @@ function TodoItems ({todo, todos, setTodos}) {
     );
 
 };
+
 export default TodoItems;

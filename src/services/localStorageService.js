@@ -1,8 +1,13 @@
 const STORAGE_KEY = "todos";
 
+const normalizeTodo = (todo) => ({
+    ...todo,
+    todo: todo?.todo ?? todo?.title ?? ""
+});
+
 export const getTodos =() => {
     const todos = localStorage.getItem(STORAGE_KEY);
-    return todos ? JSON.parse(todos): [];
+    return todos ? JSON.parse(todos).map(normalizeTodo): [];
 };
 
 export const saveTodos = (todos) => {
